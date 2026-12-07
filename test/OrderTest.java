@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
-// Tests the submit and lock rules that Order enforces on itself.
+// Tests the submit, lock, and status/timer rules that Order enforces on itself.
 // "" means success; any other String is an error message.
 public class OrderTest {
 
@@ -32,5 +32,43 @@ public class OrderTest {
         assertNotEquals("", order.changeQuantity(0, 3));
         assertNotEquals("", order.removeLine(0));
         assertEquals(1, order.getLines().size());
+    }
+
+    @Test
+    void statusMovesInOrderAndCannotSkipToBrewing() {
+        Order order = new Order(1);
+        order.addLine(smallMatcha());
+        assertNotEquals("", order.startBrewing(25));
+        assertEquals(Order.BUILDING, order.getStatus());
+        order.submit();
+        assertEquals("", order.startBrewing(25));
+        assertEquals(Order.PREPARING, order.getStatus());
+        assertNotEquals("", order.startBrewing(25));
+    }
+
+    @Test
+    void timerUsesLongestSizeAndTicksDownToReady() {
+        Order order = new Order(1);
+        order.addLine(smallMatcha());
+        order.addLine(new OrderLine("Gingerbread Chai Latte", "Large", new ArrayList<String>(), 1, 9, 90));
+        assertEquals(90, order.getFocusMinutes());
+        order.submit();
+        order.startBrewing(2);
+        order.tick();
+        assertEquals(Order.PREPARING, order.getStatus());
+        assertEquals(1, order.getSecondsLeft());
+        order.tick();
+        assertEquals(Order.READY, order.getStatus());
+        order.tick();
+        assertEquals(0, order.getSecondsLeft());
+    }
+
+    @Test
+    void restoringPreparingOrderPutsItBackToSubmitted() {
+        Order order = new Order(1);
+        order.restoreStatus(Order.PREPARING);
+        assertEquals(Order.SUBMITTED, order.getStatus());
+        order.restoreStatus(Order.READY);
+        assertEquals(Order.READY, order.getStatus());
     }
 }

@@ -33,3 +33,8 @@ Restarting a timer after closing is simpler than saving the clock, and keeping o
 Copying the price per line means no repricing code. String messages avoid exceptions, which we haven't learned yet, and are easy to test.
 Whole-number stars mean there are no `double` rounding problems.
 **Other options:** freeze prices at submit; return `boolean` plus `getLastError()`; give every drink a number id; editable size minutes.
+
+## D4: Build the Queue screen early, with try-it orders (Dec 7)
+**Decided:** Build the Swing window (`CafeWindow`) and the Queue tab together with the F6 model, instead of waiting for Tuesday afternoon. Until save/load and the sample data (F10) exist, `Main` adds three submitted orders so there's something to brew. The Queue list shows every order except ones still being built.
+**Why:** The timer is the riskiest new Swing part, so I want to see it working early. The try-it orders let me test it before the order screen exists.
+**Other options:** model only for now and all the UI on Tuesday (the original build order).

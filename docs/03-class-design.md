@@ -164,7 +164,7 @@ Constants: `public static final String BUILDING = "building", SUBMITTED = "submi
 | `startBrewing(int seconds)`: String | SUBMITTED → PREPARING, sets `secondsLeft` |
 | `tick()` | while PREPARING: `secondsLeft--`; at 0 → READY |
 | `restoreStatus(String status)` | used only when loading; PREPARING comes back as SUBMITTED |
-| getters | |
+| getters, `toString()` | toString shows time left while preparing: "Order #3 (preparing, 1:05 left): 12 ✦" |
 
 **CSC110 concepts shown:** `String` constants, `if/else` state rules, `ArrayList` of objects, for-each loop for total and max.
 
@@ -217,7 +217,7 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 ### UI classes (Swing, all `// BEYOND CSC110:`)
 | Class | Responsibility |
 |---|---|
-| `Main` | loads the `Cafe` with `CafeFileStore` and opens `CafeWindow` |
+| `Main` | loads the `Cafe` with `CafeFileStore` and opens `CafeWindow` (until F10: starter menu + 3 try-it orders, see D4) |
 | `CafeWindow` (`extends JFrame`) | the window with tabs; saves when closing |
 | `MenuPanel` | edit drinks, prices, availability, sizes, add-ons |
 | `OrderPanel` | build the current order: pick drink, size, add-ons, qty; edit/remove lines; submit |

@@ -41,9 +41,10 @@
 ## Features by priority
 ### Must (needed for requirements)
 - [x] F1–F5 model rules + tests (Swing screens come later)
-- [ ] F6–F10 above
+- [x] F6 Queue + brew timer (model + tests + Queue tab in a first `CafeWindow`, see D4)
+- [ ] F7–F10 above
 ### Should (makes it good)
-- [ ] Demo mode
+- [x] Demo mode
 - [ ] Sample data file in `data/` so the instructor can test right away
 ### Could (stretch, only if Must is done)
 - [ ] Best-seller drink in the summary

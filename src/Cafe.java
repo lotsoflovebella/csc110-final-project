@@ -229,6 +229,24 @@ public class Cafe {
         return order.submit();
     }
 
+    // ---------- Queue and brew timer (F6) ----------
+
+    // Focus minutes become seconds: x 60 normally, or x 1 in demo mode (so 1 minute lasts 1 second).
+    public String startBrewing(Order order, boolean demoMode) {
+        int seconds = order.getFocusMinutes() * 60;
+        if (demoMode) {
+            seconds = order.getFocusMinutes();
+        }
+        return order.startBrewing(seconds);
+    }
+
+    // The UI's timer calls this once a second. Order.tick() ignores orders that aren't PREPARING.
+    public void tickAll() {
+        for (Order order : orders) {
+            order.tick();
+        }
+    }
+
     // ---------- Getters for the UI ----------
 
     public ArrayList<MenuItem> getMenu() {

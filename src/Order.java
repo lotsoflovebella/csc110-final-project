@@ -1,19 +1,23 @@
 import java.util.ArrayList;
 
-// One customer order (a study session): its lines and its status.
+// One customer order (a study session): its lines, its status, and its brew timer.
 // It controls its own status changes so no step can be skipped. Once submitted it is locked.
 public class Order {
     public static final String BUILDING = "building";
     public static final String SUBMITTED = "submitted";
+    public static final String PREPARING = "preparing";
+    public static final String READY = "ready";
 
     private int number;
     private String status;
     private ArrayList<OrderLine> lines;
+    private int secondsLeft;
 
     public Order(int number) {
         this.number = number;
         this.status = BUILDING;
         this.lines = new ArrayList<OrderLine>();
+        this.secondsLeft = 0;
     }
 
     public boolean isLocked() {
@@ -79,6 +83,54 @@ public class Order {
         return "";
     }
 
+    // One timer per order: it runs as long as the longest drink (the max of the lines' minutes).
+    public int getFocusMinutes() {
+        int longest = 0;
+        for (OrderLine line : lines) {
+            if (line.getMinutes() > longest) {
+                longest = line.getMinutes();
+            }
+        }
+        return longest;
+    }
+
+    // SUBMITTED -> PREPARING. Cafe works out how many seconds the timer should run.
+    public String startBrewing(int seconds) {
+        if (!status.equals(SUBMITTED)) {
+            return "Only a submitted order can start brewing (order #" + number + " is " + status + ").";
+        }
+        status = PREPARING;
+        secondsLeft = seconds;
+        return "";
+    }
+
+    // Called once a second. Only a PREPARING order counts down; at 0 it becomes READY.
+    public void tick() {
+        if (!status.equals(PREPARING)) {
+            return;
+        }
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+            secondsLeft = 0;
+            status = READY;
+        }
+    }
+
+    // Used only when loading a saved order. A timer can't survive the app closing,
+    // so a PREPARING order comes back as SUBMITTED and must be started again.
+    public void restoreStatus(String savedStatus) {
+        if (savedStatus.equals(PREPARING)) {
+            status = SUBMITTED;
+        } else {
+            status = savedStatus;
+        }
+        secondsLeft = 0;
+    }
+
+    public int getSecondsLeft() {
+        return secondsLeft;
+    }
+
     public int getNumber() {
         return number;
     }
@@ -91,7 +143,18 @@ public class Order {
         return lines;
     }
 
+    // Shown in the queue list, e.g. "Order #3 (preparing, 1:05 left): 12 ✦".
     public String toString() {
-        return "Order #" + number + " (" + status + "): " + getTotal() + " ✦";
+        String state = status;
+        if (status.equals(PREPARING)) {
+            int minutes = secondsLeft / 60;
+            int seconds = secondsLeft % 60;
+            String twoDigitSeconds = "" + seconds;
+            if (seconds < 10) {
+                twoDigitSeconds = "0" + seconds;
+            }
+            state = status + ", " + minutes + ":" + twoDigitSeconds + " left";
+        }
+        return "Order #" + number + " (" + state + "): " + getTotal() + " ✦";
     }
 }
