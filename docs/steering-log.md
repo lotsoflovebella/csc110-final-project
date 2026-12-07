@@ -10,3 +10,10 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:**
 - **Next:**
 -->
+
+## 2026-12-07: Class design
+- **Goal:** Design the classes for Fablemere Café and write `docs/03-class-design.md`.
+- **What I asked for:** Ran `/class-design`. Claude drafted 7 model classes and asked 4 design questions.
+- **How I steered / corrected Claude:** I chose all four of Claude's recommended options: what can be configured, freezing prices when a line is added, returning error messages as `String`s, and linking drinks by name. Claude also added 4 small rules on its own (re-checking availability at submit, minimum prices, no `|` or `,` in names, `restoreStatus`), and I accepted them. I asked Claude to walk me through the "what does `Cafe` do?" question instead of just answering it.
+- **What I learned:** `Cafe` is the manager. It holds all the lists and checks every rule. The UI only calls `Cafe` methods so no rule can be skipped, each rule lives in one place, and the rules can be tested without the window. My first answer only said the UI "doesn't build orders itself"; Claude helped me add the *why*.
+- **Next:** `/build-feature` for the model classes and tests (F1–F5).

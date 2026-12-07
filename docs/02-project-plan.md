@@ -1,40 +1,83 @@
 # Project Plan
-<!-- Fill with /project-plan. Due Mon Nov 30. -->
+<!-- Finished Dec 7. Rules here are the source for docs/03-class-design.md. -->
 
 ## Requirements → features
-<!-- Every official requirement must map to at least one feature. -->
 | Requirement (official) | Feature(s) | Priority |
 |---|---|---|
-| | | Must |
+| Configure menu items, prices, sizes, paid add-ons, availability | F1 Menu manager | Must |
+| Build an order with multiple lines + quantities, edit before submit | F2 Order builder | Must |
+| Calculate line prices and total | F3 Price calculator (in stars ✦) | Must |
+| Reject invalid combinations, nonpositive quantities, unavailable items | F4 Validation with clear messages | Must |
+| Submitted order can't be edited or resubmitted; prices frozen | F5 Submit + lock (prices copied when a line is added) | Must |
+| Move orders submitted → preparing → ready by documented rules | F6 Queue + focus (brew) timer | Must |
+| Find order by number, filter queue by status | F7 Find + filter | Must |
+| View a receipt | F8 Receipt | Must |
+| Sales summary: completed count + total, ready orders only, each once | F9 Study stats / sales summary | Must |
+| Save and reopen menu, orders, selections, agreed prices, statuses | F10 Save/load (`|` text files + sample data) | Must |
 
 ## Rules I decided
-<!-- The exact rules the requirements leave open. Example: "Win = 3 pts, draw = 1, loss = 0". -->
--
+**Menu and prices (all in stars ✦, see D1)**
+| Drink | Base price |
+|---|---|
+| Matcha Latte | 5 ✦ |
+| Brown Sugar Earl Grey Espresso | 6 ✦ |
+| Gingerbread Chai Latte | 5 ✦ |
+| Peppermint Hot Cocoa (caffeine-free) | 4 ✦ |
+
+- **Size = focus time and price:** Small 25 min +0 ✦ · Medium 50 min +2 ✦ · Large 90 min +4 ✦.
+- **Add-ons:** Oat Milk, Extra Shot, Whipped Cream, Cinnamon Dust, +1 ✦ each. Add-ons don't change the timer.
+- **Line price** = (base + size extra + add-ons) × quantity. **Order total** = sum of line prices.
+- **Rejected with a message:** quantity ≤ 0 · an unavailable drink · Extra Shot on Peppermint Hot Cocoa ·
+  the same add-on twice on one drink · submitting an empty order.
+- **Statuses:** building → *Submit* → **submitted** → *Start brewing* → **preparing** (timer runs) → timer hits 0 → **ready**.
+  No skipping, no going backwards (one exception below).
+- **Submit locks the order:** it can't be edited or submitted again. Prices are copied into each line when it is added (D3), so later menu changes don't affect it.
+- **Timer length:** an order with several drinks runs **one** timer as long as its longest size.
+- **Demo mode** checkbox: 1 minute → 1 second (a Large = 90 seconds).
+- **App closed mid-timer:** on reopen, a "preparing" order goes back to **submitted** (press Start brewing again).
+- **Menu items are never deleted**, only marked unavailable, so old orders and receipts still make sense.
+- **Sales summary (study stats):** counts only **ready** orders, each once: number of finished sessions and total stars.
 
 ## Features by priority
 ### Must (needed for requirements)
-- [ ]
+- [ ] F1–F10 above
 ### Should (makes it good)
-- [ ]
-### Could (stretch)
-- [ ]
+- [ ] Demo mode
+- [ ] Sample data file in `data/` so the instructor can test right away
+### Could (stretch, only if Must is done)
+- [ ] Best-seller drink in the summary
+- [ ] Total focus time shown on the receipt
 
-## Build order
-<!-- Models + rules first, then UI wiring, then save/load, then polish. Fit to the calendar. -->
-| When | Build | Done? |
+## Build order (compressed: final is due Wed Dec 9 before class)
+| When | Build | Done when |
 |---|---|---|
-| by Mon Nov 30 | Plan, design, clickable HTML prototype | ☐ |
-| Nov 30 – Dec 2 | | ☐ |
-| Dec 2 – Dec 7 | | ☐ |
-| Dec 7 – Dec 9 | Bug fixes, write-up, slides, demo practice | ☐ |
+| Mon Dec 7 | Class design (short) → model classes + tests: menu, order lines, prices, validation, submit/lock (F1–F5) | `bash test.sh` passes |
+| Mon Dec 7 | Status rules + find/filter + summary in the model (F6 logic, F7, F9) | tests pass |
+| Tue Dec 8 (am) | Save/load + sample data (F10) | round-trip test passes |
+| Tue Dec 8 (pm) | Swing window: menu, order builder, queue with timer, receipt, summary (F2, F6, F8 UI) | I can do the demo story by clicking |
+| Tue Dec 8 (eve) | Manual test checklist, bug fixes, `/final-writeup`, `/demo-prep` | everything checked |
+| Wed Dec 9 | Fresh-download test, practice demo, submit | |
+
+UI prototype (`docs/04`) is skipped or kept tiny to save time; ask the instructor.
 
 ## Risks
-| Risk | What I'll do about it |
-|---|---|
-| | |
+- **Very little time.** → Model first (it's what's graded for rules), plain Swing UI, no stretch goals until Must works.
+- **Swing timer is new.** → Use `javax.swing.Timer` ticking once a second; keep the countdown math in the model so it's testable.
+- **Save/load is new.** → One record per line with `|`, and a round-trip test.
+- **I must explain every class.** → Use `/explain-it` after each feature.
 
 ## Manual test checklist
-<!-- One or two per requirement. These become your demo steps and how the instructor tests. -->
-| # | Do this | Expect this | Pass? |
-|---|---|---|---|
-| 1 | | | ☐ |
+- [ ] Add a Medium Matcha Latte + Oat Milk, qty 2 → line shows 16 ✦ ((5+2+1)×2).
+- [ ] Add a second line → order total = sum of both lines.
+- [ ] Edit the quantity or remove a line before submitting → total updates.
+- [ ] Quantity 0 → error message, line not added.
+- [ ] Mark Chai unavailable, try to order it → error message.
+- [ ] Extra Shot on Peppermint Hot Cocoa → error message. Same add-on twice → error message.
+- [ ] Submit an empty order → error message.
+- [ ] Submit an order, then try to edit or submit again → blocked.
+- [ ] Change Matcha's price after submitting → old receipt still shows the old price.
+- [ ] Start brewing with demo mode on (a Small) → preparing, then ready after 25 s.
+- [ ] Find an order by its number; filter the queue to "ready" → only ready orders shown.
+- [ ] Open a receipt → drinks, sizes, add-ons, line prices, total.
+- [ ] Summary → counts only ready orders, each once.
+- [ ] Close and reopen → menu, orders, prices and statuses are all still there; a "preparing" order is back to submitted.
