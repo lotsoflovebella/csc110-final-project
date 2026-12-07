@@ -40,7 +40,8 @@
 
 ## Features by priority
 ### Must (needed for requirements)
-- [ ] F1–F10 above
+- [x] F1–F5 model rules + tests (Swing screens come later)
+- [ ] F6–F10 above
 ### Should (makes it good)
 - [ ] Demo mode
 - [ ] Sample data file in `data/` so the instructor can test right away
