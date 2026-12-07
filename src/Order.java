@@ -127,6 +127,28 @@ public class Order {
         secondsLeft = 0;
     }
 
+    // A receipt is only given once the order is complete (READY). "" means OK.
+    public String checkReceipt() {
+        if (!status.equals(READY)) {
+            return "Order #" + number + " is " + status + ". The receipt is ready when the drinks are.";
+        }
+        return "";
+    }
+
+    // The receipt as several lines of text: header, one row per drink, then the total.
+    public String getReceiptText() {
+        String text = "Fablemere Café\n";
+        text = text + "Order #" + number + " (" + status + ")\n";
+        text = text + "------------------------------\n";
+        for (OrderLine line : lines) {
+            text = text + line.toString() + "\n";
+        }
+        text = text + "------------------------------\n";
+        text = text + "Total: " + getTotal() + " ✦\n";
+        text = text + "Focus time: " + getFocusMinutes() + " minutes\n";
+        return text;
+    }
+
     public int getSecondsLeft() {
         return secondsLeft;
     }

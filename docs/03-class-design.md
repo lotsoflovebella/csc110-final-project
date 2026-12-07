@@ -163,6 +163,8 @@ Constants: `public static final String BUILDING = "building", SUBMITTED = "submi
 | `submit()`: String | BUILDING → SUBMITTED; error if empty or already submitted |
 | `startBrewing(int seconds)`: String | SUBMITTED → PREPARING, sets `secondsLeft` |
 | `tick()` | while PREPARING: `secondsLeft--`; at 0 → READY |
+| `checkReceipt()`: String | `""` if READY, otherwise a message (receipt only for complete orders) |
+| `getReceiptText()` | header, one `OrderLine.toString()` per line (for-each), total, focus minutes |
 | `restoreStatus(String status)` | used only when loading; PREPARING comes back as SUBMITTED |
 | getters, `toString()` | toString shows time left while preparing: "Order #3 (preparing, 1:05 left): 12 ✦" |
 
@@ -222,12 +224,13 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 | `MenuPanel` | edit drinks, prices, availability, sizes, add-ons |
 | `OrderPanel` | build the current order: pick drink, size, add-ons, qty; edit/remove lines; submit |
 | `QueuePanel` | order list, filter by status, find by number, Start brewing, demo-mode checkbox, `javax.swing.Timer` calling `cafe.tickAll()` |
-| `ReceiptDialog` | shows one order's lines and total |
+| `ReceiptDialog` | pop-up opened by the Queue tab's View receipt button; shows `order.getReceiptText()` |
 | `StatsPanel` | finished sessions and total stars |
 
 ## Where the rules live
 | Rule | Class.method |
 |---|---|
+| Receipt only for a READY order | `Order.checkReceipt` |
 | Quantity must be ≥ 1 | `Cafe.addLine`, `Order.changeQuantity` |
 | Can't order an unavailable drink | `Cafe.addLine` (and again in `Cafe.submitOrder`) |
 | No Extra Shot on a caffeine-free drink | `Cafe.addLine` |

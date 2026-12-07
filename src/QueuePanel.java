@@ -8,11 +8,13 @@ import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 // The order queue screen: lists submitted, preparing and ready orders, filters them by status,
@@ -66,7 +68,10 @@ public class QueuePanel extends JPanel {
         JButton brewButton = new JButton("Start brewing");
         // BEYOND CSC110: this lambda is the code that runs when the button is clicked.
         brewButton.addActionListener(event -> startBrewingSelected());
+        JButton receiptButton = new JButton("View receipt");
+        receiptButton.addActionListener(event -> showReceiptForSelected());
         row.add(brewButton);
+        row.add(receiptButton);
         row.add(demoModeBox);
         return row;
     }
@@ -128,6 +133,23 @@ public class QueuePanel extends JPanel {
             messageLabel.setText(problem);
         }
         refresh();
+    }
+
+    private void showReceiptForSelected() {
+        Order order = orderList.getSelectedValue();
+        if (order == null) {
+            messageLabel.setText("Please pick an order first.");
+            return;
+        }
+        String problem = order.checkReceipt();
+        if (!problem.equals("")) {
+            messageLabel.setText(problem);
+            return;
+        }
+        // BEYOND CSC110: finds the main window this panel sits in, so the receipt pops up on top of it.
+        JFrame mainWindow = (JFrame) SwingUtilities.getWindowAncestor(this);
+        ReceiptDialog receipt = new ReceiptDialog(mainWindow, order);
+        receipt.setVisible(true);
     }
 
     // Rebuilds the list from the Cafe, using the "Show:" filter. Orders still being built never appear.

@@ -38,3 +38,8 @@ Whole-number stars mean there are no `double` rounding problems.
 **Decided:** Build the Swing window (`CafeWindow`) and the Queue tab together with the F6 model, instead of waiting for Tuesday afternoon. Until save/load and the sample data (F10) exist, `Main` adds three submitted orders so there's something to brew. The Queue list shows every order except ones still being built.
 **Why:** The timer is the riskiest new Swing part, so I want to see it working early. The try-it orders let me test it before the order screen exists.
 **Other options:** model only for now and all the UI on Tuesday (the original build order).
+
+## D5: Receipts only for complete orders (Dec 7)
+**Decided:** "View receipt" works only once an order is **ready** (its brew timer finished). For submitted or preparing orders, the Queue tab shows a message instead. The receipt is built by the model (`Order.getReceiptText`) so it can be tested; `ReceiptDialog` only displays it. It also shows the focus time.
+**Why:** A receipt is for a finished study session. Building the text in the model keeps Swing out of the rules.
+**Other options:** allow a receipt as soon as the order is submitted (prices are already locked then).

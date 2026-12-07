@@ -71,4 +71,31 @@ public class OrderTest {
         order.restoreStatus(Order.READY);
         assertEquals(Order.READY, order.getStatus());
     }
+
+    @Test
+    void receiptOnlyAvailableOnceOrderIsReady() {
+        Order order = new Order(1);
+        order.addLine(smallMatcha());
+        assertNotEquals("", order.checkReceipt());
+        order.submit();
+        assertNotEquals("", order.checkReceipt());
+        order.startBrewing(1);
+        assertNotEquals("", order.checkReceipt());
+        order.tick();
+        assertEquals("", order.checkReceipt());
+    }
+
+    @Test
+    void receiptListsEveryLineAndTheTotal() {
+        Order order = new Order(4);
+        ArrayList<String> oatMilk = new ArrayList<String>();
+        oatMilk.add("Oat Milk");
+        order.addLine(new OrderLine("Matcha Latte", "Medium", oatMilk, 2, 8, 50));
+        order.addLine(new OrderLine("Peppermint Hot Cocoa", "Small", new ArrayList<String>(), 1, 4, 25));
+        String receipt = order.getReceiptText();
+        assertTrue(receipt.contains("Order #4"));
+        assertTrue(receipt.contains("2 × Medium Matcha Latte + Oat Milk: 16 ✦"));
+        assertTrue(receipt.contains("1 × Small Peppermint Hot Cocoa: 4 ✦"));
+        assertTrue(receipt.contains("Total: 20 ✦"));
+    }
 }

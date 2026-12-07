@@ -36,6 +36,7 @@
 - **Demo mode** checkbox: 1 minute → 1 second (a Large = 90 seconds).
 - **App closed mid-timer:** on reopen, a "preparing" order goes back to **submitted** (press Start brewing again).
 - **Menu items are never deleted**, only marked unavailable, so old orders and receipts still make sense.
+- **Receipt:** only for a **ready** (complete) order; earlier statuses get a message instead (D5).
 - **Sales summary (study stats):** counts only **ready** orders, each once: number of finished sessions and total stars.
 
 ## Features by priority
@@ -43,13 +44,14 @@
 - [x] F1–F5 model rules + tests (Swing screens come later)
 - [x] F6 Queue + brew timer (model + tests + Queue tab in a first `CafeWindow`, see D4)
 - [x] F7 Find + filter (`Cafe.findOrder`, `Cafe.getOrdersWithStatus` + tests; Show/Find row on the Queue tab)
-- [ ] F8–F10 above
+- [x] F8 Receipt (`Order.checkReceipt`, `Order.getReceiptText` + tests; View receipt button on the Queue tab opens `ReceiptDialog`; ready orders only, see D5)
+- [ ] F9–F10 above
 ### Should (makes it good)
 - [x] Demo mode
 - [ ] Sample data file in `data/` so the instructor can test right away
 ### Could (stretch, only if Must is done)
 - [ ] Best-seller drink in the summary
-- [ ] Total focus time shown on the receipt
+- [x] Total focus time shown on the receipt
 
 ## Build order (compressed: final is due Wed Dec 9 before class)
 | When | Build | Done when |
