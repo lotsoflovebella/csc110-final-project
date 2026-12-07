@@ -247,6 +247,29 @@ public class Cafe {
         }
     }
 
+    // ---------- Find and filter (F7) ----------
+
+    // Linear search by order number: returns null if there is no such order.
+    public Order findOrder(int number) {
+        for (Order order : orders) {
+            if (order.getNumber() == number) {
+                return order;
+            }
+        }
+        return null;
+    }
+
+    // Builds a new list holding only the orders whose status matches (e.g. Order.READY).
+    public ArrayList<Order> getOrdersWithStatus(String status) {
+        ArrayList<Order> matches = new ArrayList<Order>();
+        for (Order order : orders) {
+            if (order.getStatus().equals(status)) {
+                matches.add(order);
+            }
+        }
+        return matches;
+    }
+
     // ---------- Getters for the UI ----------
 
     public ArrayList<MenuItem> getMenu() {

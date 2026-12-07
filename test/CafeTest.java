@@ -1,11 +1,13 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
-// Tests the ordering rules that Cafe enforces: line prices, rejections, and frozen prices.
+// Tests the ordering rules that Cafe enforces: line prices, rejections, frozen prices, find and filter.
 // "" means success; any other String is an error message.
 public class CafeTest {
 
@@ -67,5 +69,27 @@ public class CafeTest {
         cafe.addLine(order, "Matcha Latte", "Small", addOns(), 1);
         cafe.setItemPrice("Matcha Latte", 9);
         assertEquals(5, order.getTotal());
+    }
+
+    @Test
+    void findOrderReturnsMatchingOrderOrNull() {
+        Cafe cafe = starterCafe();
+        cafe.startNewOrder();
+        Order second = cafe.startNewOrder();
+        assertSame(second, cafe.findOrder(2));
+        assertNull(cafe.findOrder(99));
+    }
+
+    @Test
+    void filterReturnsOnlyOrdersWithThatStatus() {
+        Cafe cafe = starterCafe();
+        Order submitted = cafe.startNewOrder();
+        cafe.addLine(submitted, "Matcha Latte", "Small", addOns(), 1);
+        cafe.submitOrder(submitted);
+        cafe.startNewOrder(); // still building, so it must not show up
+        ArrayList<Order> found = cafe.getOrdersWithStatus(Order.SUBMITTED);
+        assertEquals(1, found.size());
+        assertSame(submitted, found.get(0));
+        assertEquals(0, cafe.getOrdersWithStatus(Order.READY).size());
     }
 }

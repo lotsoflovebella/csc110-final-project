@@ -143,7 +143,7 @@ public class Order {
         return lines;
     }
 
-    // Shown in the queue list, e.g. "Order #3 (preparing, 1:05 left): 12 ✦".
+    // Shown in the queue list, e.g. "☕ Order #3 (preparing, 1:05 left): 12 ✦".
     public String toString() {
         String state = status;
         if (status.equals(PREPARING)) {
@@ -155,6 +155,6 @@ public class Order {
             }
             state = status + ", " + minutes + ":" + twoDigitSeconds + " left";
         }
-        return "Order #" + number + " (" + state + "): " + getTotal() + " ✦";
+        return "☕ Order #" + number + " (" + state + "): " + getTotal() + " ✦";
     }
 }

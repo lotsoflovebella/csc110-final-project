@@ -42,7 +42,8 @@
 ### Must (needed for requirements)
 - [x] F1–F5 model rules + tests (Swing screens come later)
 - [x] F6 Queue + brew timer (model + tests + Queue tab in a first `CafeWindow`, see D4)
-- [ ] F7–F10 above
+- [x] F7 Find + filter (`Cafe.findOrder`, `Cafe.getOrdersWithStatus` + tests; Show/Find row on the Queue tab)
+- [ ] F8–F10 above
 ### Should (makes it good)
 - [x] Demo mode
 - [ ] Sample data file in `data/` so the instructor can test right away
