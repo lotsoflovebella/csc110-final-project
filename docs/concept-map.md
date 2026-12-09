@@ -28,6 +28,6 @@ Each CSC110 concept, the best place it shows up in my code, and what it does the
 **Beyond CSC110 (Claude wrote these; I can describe what they do):** Swing windows, panels and tabs (`CafeWindow`, `OrderPanel`, `MenuPanel`, `QueuePanel`, `StatsPanel`, `ReceiptDialog`), lambdas as button listeners, a Swing `Timer` ticking once a second (`QueuePanel.java:61`), saving/loading text files with `PrintWriter` and `Scanner` (`CafeFileStore`), `try/catch` for bad files and bad number input, and `extends` (inheritance) for the Swing classes and the rounded buttons/theme.
 
 ## My top 3 ⭐ and why they matter (in my words)
-1.
-2.
-3.
+1. ⭐ **Encapsulation** (`Cafe`'s private `ArrayList`s): the lists are private, so other classes have to go through `Cafe`'s methods, and nothing gets added without being checked first.
+2. ⭐ **Finding a maximum** (`Order.getFocusMinutes()`): it's better to give the user only three fixed amounts of time for studying. If they added a bunch of drinks, the times added together could turn out to be 6 hours. If we only used the first drink, it could be a 25-minute one when the user wanted 90 minutes. Finding the longest time keeps things cleaner.
+3. ⭐ **Constants for statuses** (`Order.BUILDING`, `SUBMITTED`, `PREPARING`, `READY`): in coding, it's almost always better not to hardcode values that are used in many places. Saving them once as constants saves time and prevents mistakes, like a typo, that could lead to incorrect orders.
