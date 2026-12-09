@@ -49,7 +49,7 @@
 - [x] F9 Sales summary (`Cafe.getFinishedCount`, `Cafe.getFinishedStars` + tests; Stats tab `StatsPanel`, refreshes when a tab is picked)
 - [x] F10 Save/load + sample data
 - [x] Order tab (`OrderPanel`): F2–F5 screen, first tab in the window
-- [ ] Menu tab (`MenuPanel`): F1 screen
+- [x] Menu tab (`MenuPanel`): F1 screen (Drinks / Sizes / Add-ons switch; names ignore capitals, D10)
 ### Should (makes it good)
 - [x] Demo mode
 - [x] Sample data file in `data/` so the instructor can test right away

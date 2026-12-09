@@ -63,3 +63,8 @@ Whole-number stars mean there are no `double` rounding problems.
 **Decided:** The app loads `data/menu.txt` and `data/orders.txt` when it opens and saves over them when the window closes. The shipped files are the sample data: 3 ready orders (so Stats has numbers) and 3 submitted orders ready to brew. If `menu.txt` is missing, the app starts with the starter menu and no orders. The temporary try-it orders in `Main` (D4) are gone. Orders still being built are saved too.
 **Why:** One pair of files is the simplest thing to explain, and the instructor sees real data the moment they run it. To get the original sample back after testing: `git restore data/`.
 **Other options:** a separate `data/sample/` copy (two places to keep in sync); a Save button (easy to forget, and the requirement is that it reopens with the data).
+
+## D10: Drink and add-on names ignore capitals (Dec 8)
+**Decided:** `Cafe.findMenuItem` and `findAddOn` compare names with `equalsIgnoreCase`, so "matcha latte" counts as the same drink as "Matcha Latte" and can't be added twice.
+**Why:** I found the bug while testing the Menu tab: a lowercase copy of Matcha Latte was accepted, which would make two almost identical drinks on the menu.
+**Other options:** keep `.equals` (case-sensitive, so duplicates can sneak in); turn every name into one style of capitals automatically (changes what the user typed).

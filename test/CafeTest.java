@@ -126,4 +126,21 @@ public class CafeTest {
         assertEquals(9, cafe.getFinishedStars());
         assertEquals(9, cafe.getFinishedStars());           // asking twice gives the same answer
     }
+    @Test
+    void rejectsDrinkPriceBelowOne() {
+        Cafe cafe = starterCafe();
+        assertNotEquals("", cafe.addMenuItem("Honey Oat Latte", 0, false));
+        assertNull(cafe.findMenuItem("Honey Oat Latte"));    // nothing was added
+        assertNotEquals("", cafe.setItemPrice("Matcha Latte", 0));
+        assertEquals(5, cafe.findMenuItem("Matcha Latte").getBasePrice()); // old price kept
+    }
+
+    @Test
+    void rejectsDuplicateDrinkName() {
+        Cafe cafe = starterCafe();
+        assertNotEquals("", cafe.addMenuItem("Matcha Latte", 7, false));
+        assertNotEquals("", cafe.addMenuItem("matcha latte", 7, false)); // different capitals, same drink
+        assertNotEquals("", cafe.addAddOn("oat milk", 1));
+        assertEquals(4, cafe.getMenu().size());              // still the 4 starter drinks
+    }
 }

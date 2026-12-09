@@ -127,10 +127,11 @@ public class Cafe {
     }
 
     // ---------- Searching (linear search: returns null if not found) ----------
+    // Drink and add-on names ignore capitals, so "matcha latte" finds (and blocks a copy of) "Matcha Latte".
 
     public MenuItem findMenuItem(String name) {
         for (MenuItem item : menu) {
-            if (item.getName().equals(name)) {
+            if (item.getName().equalsIgnoreCase(name)) {
                 return item;
             }
         }
@@ -148,7 +149,7 @@ public class Cafe {
 
     public AddOn findAddOn(String name) {
         for (AddOn addOn : addOns) {
-            if (addOn.getName().equals(name)) {
+            if (addOn.getName().equalsIgnoreCase(name)) {
                 return addOn;
             }
         }

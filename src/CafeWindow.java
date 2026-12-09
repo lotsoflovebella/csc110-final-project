@@ -20,6 +20,7 @@ public class CafeWindow extends JFrame {
         tabs.addTab("Queue", new QueuePanel(cafe));
         StatsPanel statsPanel = new StatsPanel(cafe);
         tabs.addTab("Stats", statsPanel);
+        tabs.addTab("Menu", new MenuPanel(cafe));
         // BEYOND CSC110: a lambda listener. Whenever the picked tab changes, the order and stats tabs re-read the Cafe.
         tabs.addChangeListener(e -> {
             orderPanel.refresh();
