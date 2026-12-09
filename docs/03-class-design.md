@@ -225,7 +225,7 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 | `Main` | loads the `Cafe` from `data/` with `CafeFileStore` and opens `CafeWindow` (D9) |
 | `CafeWindow` (`extends JFrame`) | the window with tabs; saves to `data/` when closing (a warning pops up if saving fails) |
 | `MenuPanel` | edit drinks, prices, availability, sizes, add-ons |
-| `OrderPanel` | build the current order: pick drink, size, add-ons, qty; edit/remove lines; submit |
+| `OrderPanel` | build the current order: pick drink, size, add-ons, qty; edit/remove lines; submit. The order is created on the first Add line; an unsubmitted (building) order is picked up again after reopening |
 | `QueuePanel` | order list, filter by status, find by number, Start brewing, demo-mode checkbox, `javax.swing.Timer` calling `cafe.tickAll()` |
 | `ReceiptDialog` | pop-up opened by the Queue tab's View receipt button; shows `order.getReceiptText()` |
 | `StatsPanel` | finished sessions and total stars |

@@ -48,6 +48,8 @@
 - [x] F8 Receipt (`Order.checkReceipt`, `Order.getReceiptText` + tests; View receipt button on the Queue tab opens `ReceiptDialog`; ready orders only, see D5)
 - [x] F9 Sales summary (`Cafe.getFinishedCount`, `Cafe.getFinishedStars` + tests; Stats tab `StatsPanel`, refreshes when a tab is picked)
 - [x] F10 Save/load + sample data
+- [x] Order tab (`OrderPanel`): F2–F5 screen, first tab in the window
+- [ ] Menu tab (`MenuPanel`): F1 screen
 ### Should (makes it good)
 - [x] Demo mode
 - [x] Sample data file in `data/` so the instructor can test right away

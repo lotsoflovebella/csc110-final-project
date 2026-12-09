@@ -15,13 +15,18 @@ public class CafeWindow extends JFrame {
         super("Fablemere Café");
         this.cafe = cafe;
         JTabbedPane tabs = new JTabbedPane();
+        OrderPanel orderPanel = new OrderPanel(cafe);
+        tabs.addTab("Order", orderPanel);
         tabs.addTab("Queue", new QueuePanel(cafe));
         StatsPanel statsPanel = new StatsPanel(cafe);
         tabs.addTab("Stats", statsPanel);
-        // BEYOND CSC110: a lambda listener. Whenever the picked tab changes, the stats re-read their numbers.
-        tabs.addChangeListener(e -> statsPanel.refresh());
+        // BEYOND CSC110: a lambda listener. Whenever the picked tab changes, the order and stats tabs re-read the Cafe.
+        tabs.addChangeListener(e -> {
+            orderPanel.refresh();
+            statsPanel.refresh();
+        });
         add(tabs);
-        setSize(640, 420);
+        setSize(760, 480);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         // BEYOND CSC110: an anonymous class that Swing calls just before the window closes.
