@@ -1,4 +1,5 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -97,5 +98,28 @@ public class OrderTest {
         assertTrue(receipt.contains("2 × Medium Matcha Latte + Oat Milk: 16 ✦"));
         assertTrue(receipt.contains("1 × Small Peppermint Hot Cocoa: 4 ✦"));
         assertTrue(receipt.contains("Total: 20 ✦"));
+    }
+
+    @Test
+    void pausedOrderDoesNotCountDownUntilResumed() {
+        Order order = new Order(5);
+        order.addLine(smallMatcha());
+        order.submit();
+        order.startBrewing(10);
+        assertEquals("", order.togglePause());   // pause
+        order.tick();
+        assertEquals(10, order.getSecondsLeft());
+        assertEquals("", order.togglePause());   // resume
+        order.tick();
+        assertEquals(9, order.getSecondsLeft());
+    }
+
+    @Test
+    void onlyABrewingOrderCanBePaused() {
+        Order order = new Order(6);
+        order.addLine(smallMatcha());
+        order.submit();
+        assertNotEquals("", order.togglePause()); // submitted, not brewing yet
+        assertFalse(order.isPaused());
     }
 }

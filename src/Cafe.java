@@ -240,6 +240,11 @@ public class Cafe {
         return order.startBrewing(seconds);
     }
 
+    // A study break: pauses a brewing order, or resumes it. The rule lives in Order.togglePause().
+    public String togglePause(Order order) {
+        return order.togglePause();
+    }
+
     // The UI's timer calls this once a second. Order.tick() ignores orders that aren't PREPARING.
     public void tickAll() {
         for (Order order : orders) {
@@ -268,6 +273,23 @@ public class Cafe {
             }
         }
         return matches;
+    }
+
+    // ---------- Study stats / sales summary (F9) ----------
+
+    // How many orders are finished. Only READY orders count, and each order is in the list once,
+    // so it can never be counted twice.
+    public int getFinishedCount() {
+        return getOrdersWithStatus(Order.READY).size();
+    }
+
+    // Total stars earned: adds up the total of every READY order (an accumulator loop).
+    public int getFinishedStars() {
+        int stars = 0;
+        for (Order order : getOrdersWithStatus(Order.READY)) {
+            stars = stars + order.getTotal();
+        }
+        return stars;
     }
 
     // ---------- Getters for the UI ----------

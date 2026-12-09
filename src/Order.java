@@ -12,12 +12,14 @@ public class Order {
     private String status;
     private ArrayList<OrderLine> lines;
     private int secondsLeft;
+    private boolean paused; // a study break: the order stays PREPARING but the timer stops
 
     public Order(int number) {
         this.number = number;
         this.status = BUILDING;
         this.lines = new ArrayList<OrderLine>();
         this.secondsLeft = 0;
+        this.paused = false;
     }
 
     public boolean isLocked() {
@@ -101,12 +103,13 @@ public class Order {
         }
         status = PREPARING;
         secondsLeft = seconds;
+        paused = false;
         return "";
     }
 
-    // Called once a second. Only a PREPARING order counts down; at 0 it becomes READY.
+    // Called once a second. Only a PREPARING order that isn't paused counts down; at 0 it becomes READY.
     public void tick() {
-        if (!status.equals(PREPARING)) {
+        if (!status.equals(PREPARING) || paused) {
             return;
         }
         secondsLeft--;
@@ -125,6 +128,17 @@ public class Order {
             status = savedStatus;
         }
         secondsLeft = 0;
+        paused = false;
+    }
+
+    // Pauses a brewing order, or resumes it if it is already paused. "" means OK.
+    // Only a PREPARING order has a running timer, so only it can pause.
+    public String togglePause() {
+        if (!status.equals(PREPARING)) {
+            return "Only a brewing order can be paused (order #" + number + " is " + status + ").";
+        }
+        paused = !paused;
+        return "";
     }
 
     // A receipt is only given once the order is complete (READY). "" means OK.
@@ -153,6 +167,10 @@ public class Order {
         return secondsLeft;
     }
 
+    public boolean isPaused() {
+        return paused;
+    }
+
     public int getNumber() {
         return number;
     }
@@ -165,7 +183,7 @@ public class Order {
         return lines;
     }
 
-    // Shown in the queue list, e.g. "☕ Order #3 (preparing, 1:05 left): 12 ✦".
+    // Shown in the queue list, e.g. "☕ Order #3 (preparing, 1:05 left): 12 ✦" (", paused" on a break).
     public String toString() {
         String state = status;
         if (status.equals(PREPARING)) {
@@ -176,6 +194,9 @@ public class Order {
                 twoDigitSeconds = "0" + seconds;
             }
             state = status + ", " + minutes + ":" + twoDigitSeconds + " left";
+            if (paused) {
+                state = state + ", paused";
+            }
         }
         return "☕ Order #" + number + " (" + state + "): " + getTotal() + " ✦";
     }

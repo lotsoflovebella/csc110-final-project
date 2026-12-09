@@ -33,6 +33,7 @@
   No skipping, no going backwards (one exception below).
 - **Submit locks the order:** it can't be edited or submitted again. Prices are copied into each line when it is added (D3), so later menu changes don't affect it.
 - **Timer length:** an order with several drinks runs **one** timer as long as its longest size.
+- **Study break:** double-click a preparing order to pause its timer; double-click again to resume (D8). Pausing is not a new status.
 - **Demo mode** checkbox: 1 minute → 1 second (a Large = 90 seconds).
 - **App closed mid-timer:** on reopen, a "preparing" order goes back to **submitted** (press Start brewing again).
 - **Menu items are never deleted**, only marked unavailable, so old orders and receipts still make sense.
@@ -45,11 +46,13 @@
 - [x] F6 Queue + brew timer (model + tests + Queue tab in a first `CafeWindow`, see D4)
 - [x] F7 Find + filter (`Cafe.findOrder`, `Cafe.getOrdersWithStatus` + tests; Show/Find row on the Queue tab)
 - [x] F8 Receipt (`Order.checkReceipt`, `Order.getReceiptText` + tests; View receipt button on the Queue tab opens `ReceiptDialog`; ready orders only, see D5)
-- [ ] F9–F10 above
+- [x] F9 Sales summary (`Cafe.getFinishedCount`, `Cafe.getFinishedStars` + tests; Stats tab `StatsPanel`, refreshes when a tab is picked)
+- [ ] F10 Save/load + sample data
 ### Should (makes it good)
 - [x] Demo mode
 - [ ] Sample data file in `data/` so the instructor can test right away
 ### Could (stretch, only if Must is done)
+- [x] Pause/resume a brewing order by double-clicking it in the Queue (a study break, see D8)
 - [ ] Best-seller drink in the summary
 - [x] Total focus time shown on the receipt
 

@@ -10,7 +10,11 @@ public class Main {
         cafe.setUpStarterMenu();
         addTryItOrders(cafe);
         // BEYOND CSC110: Swing windows must be created on the "event thread"; invokeLater does that.
-        SwingUtilities.invokeLater(() -> new CafeWindow(cafe).setVisible(true));
+        // The café colors and fonts must be set before the window is built.
+        SwingUtilities.invokeLater(() -> {
+            CafeTheme.install();
+            new CafeWindow(cafe).setVisible(true);
+        });
     }
 
     // Temporary: three submitted orders so the Queue tab has something to brew.

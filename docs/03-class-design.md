@@ -50,6 +50,7 @@ classDiagram
         +getTotal() int
         +submit() String
         +tick()
+        +togglePause() String
     }
     class Cafe {
         -ArrayList~MenuItem~ menu
@@ -162,7 +163,8 @@ Constants: `public static final String BUILDING = "building", SUBMITTED = "submi
 | `getFocusMinutes()` | longest `minutes` among the lines (one timer per order) |
 | `submit()`: String | BUILDING → SUBMITTED; error if empty or already submitted |
 | `startBrewing(int seconds)`: String | SUBMITTED → PREPARING, sets `secondsLeft` |
-| `tick()` | while PREPARING: `secondsLeft--`; at 0 → READY |
+| `tick()` | while PREPARING and not paused: `secondsLeft--`; at 0 → READY |
+| `togglePause()`: String, `isPaused()` | study break: only a PREPARING order can pause or resume (D8) |
 | `checkReceipt()`: String | `""` if READY, otherwise a message (receipt only for complete orders) |
 | `getReceiptText()` | header, one `OrderLine.toString()` per line (for-each), total, focus minutes |
 | `restoreStatus(String status)` | used only when loading; PREPARING comes back as SUBMITTED |
@@ -198,6 +200,7 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 | `submitOrder(Order)`: String | checks every drink is still available, then `order.submit()` |
 | `startBrewing(Order, boolean demoMode)`: String | seconds = focus minutes × 60 (or × 1 in demo mode) |
 | `tickAll()` | calls `tick()` on every PREPARING order (the UI timer calls this once a second) |
+| `togglePause(Order)`: String | double-click in the Queue; the rule is in `Order.togglePause` |
 | `findOrder(int number)`: Order | `null` if none |
 | `getOrdersWithStatus(String status)`: ArrayList\<Order\> | queue filter |
 | `getFinishedCount()`, `getFinishedStars()` | study stats: READY orders only, each counted once |
@@ -226,6 +229,8 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 | `QueuePanel` | order list, filter by status, find by number, Start brewing, demo-mode checkbox, `javax.swing.Timer` calling `cafe.tickAll()` |
 | `ReceiptDialog` | pop-up opened by the Queue tab's View receipt button; shows `order.getReceiptText()` |
 | `StatsPanel` | finished sessions and total stars |
+| `CafeTheme` | the café colors and fonts (D6); `install()` once in `Main`, plus `makeTitle` and `styleMessage` helpers |
+| `RoundedButton` (`extends JButton`) | a button drawn with rounded corners in the café colors (D6); used for every button |
 
 ## Where the rules live
 | Rule | Class.method |
@@ -243,6 +248,7 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 | building → submitted → preparing → ready, no skipping | `Order.submit`, `Order.startBrewing`, `Order.tick` |
 | One timer per order = longest size | `Order.getFocusMinutes` |
 | Demo mode: 1 min = 1 s | `Cafe.startBrewing` |
+| Only a preparing order can pause; a paused timer doesn't count down | `Order.togglePause`, `Order.tick` |
 | Preparing at close → submitted on reopen | `Order.restoreStatus` |
 | Drinks never deleted, names unique | `Cafe.addMenuItem` (there is no remove method) |
 | Prices: drinks ≥ 1, size extras and add-ons ≥ 0 | `Cafe.addMenuItem`, `setItemPrice`, `setSizeExtra`, `addAddOn`, `setAddOnPrice` |

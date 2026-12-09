@@ -92,4 +92,38 @@ public class CafeTest {
         assertSame(submitted, found.get(0));
         assertEquals(0, cafe.getOrdersWithStatus(Order.READY).size());
     }
+
+    // Submits one Small drink and brews it in demo mode until the timer hits 0 (25 ticks = READY).
+    private Order brewToReady(Cafe cafe, String drinkName) {
+        Order order = cafe.startNewOrder();
+        cafe.addLine(order, drinkName, "Small", addOns(), 1);
+        cafe.submitOrder(order);
+        cafe.startBrewing(order, true);
+        for (int i = 0; i < 25; i++) {
+            cafe.tickAll();
+        }
+        return order;
+    }
+
+    @Test
+    void statsCountOnlyReadyOrders() {
+        Cafe cafe = starterCafe();
+        brewToReady(cafe, "Matcha Latte");                 // ready: 5 stars
+        Order waiting = cafe.startNewOrder();               // submitted: must not count
+        cafe.addLine(waiting, "Peppermint Hot Cocoa", "Small", addOns(), 1);
+        cafe.submitOrder(waiting);
+        assertEquals(1, cafe.getFinishedCount());
+        assertEquals(5, cafe.getFinishedStars());
+    }
+
+    @Test
+    void statsCountEachReadyOrderOnce() {
+        Cafe cafe = starterCafe();
+        brewToReady(cafe, "Matcha Latte");                  // 5 stars
+        brewToReady(cafe, "Peppermint Hot Cocoa");          // 4 stars
+        cafe.tickAll();                                     // extra ticks must not count an order again
+        assertEquals(2, cafe.getFinishedCount());
+        assertEquals(9, cafe.getFinishedStars());
+        assertEquals(9, cafe.getFinishedStars());           // asking twice gives the same answer
+    }
 }

@@ -1,11 +1,11 @@
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
-import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -22,8 +22,6 @@ import javax.swing.Timer;
 // BEYOND CSC110: extends JPanel (inheritance) so this class *is* a Swing panel we can put in a tab.
 public class QueuePanel extends JPanel {
     private static final String SHOW_ALL = "All";
-    // The pink highlight for the picked order: #e0bbbf written as red, green, blue (0-255).
-    private static final Color HIGHLIGHT_PINK = new Color(224, 187, 191);
 
     private Cafe cafe;
     private DefaultListModel<Order> listModel;
@@ -37,22 +35,27 @@ public class QueuePanel extends JPanel {
         this.cafe = cafe;
         listModel = new DefaultListModel<Order>();
         orderList = new JList<Order>(listModel);
-        orderList.setSelectionBackground(HIGHLIGHT_PINK);
-        orderList.setSelectionForeground(Color.BLACK);
-        demoModeBox = new JCheckBox("Demo mode (1 minute = 1 second)");
+        listenForDoubleClicks();
+        demoModeBox = new JCheckBox("Demo mode (1 min = 1 sec)");
         String[] filterChoices = {SHOW_ALL, Order.SUBMITTED, Order.PREPARING, Order.READY};
         statusFilter = new JComboBox<String>(filterChoices);
         findField = new JTextField(4);
-        messageLabel = new JLabel("Pick a submitted order and press Start brewing.");
+        messageLabel = new JLabel("Pick an order and press Start brewing. Double-click a brewing order to pause it.");
+        CafeTheme.styleMessage(messageLabel);
 
         // BEYOND CSC110: a layout manager decides where things go (top, center, bottom).
-        setLayout(new BorderLayout());
+        // Top: title + search tools. Center: the list. Bottom: action buttons + message line.
+        setLayout(new BorderLayout(0, 10));
+        setBorder(BorderFactory.createEmptyBorder(14, 16, 14, 16));
+        JPanel top = new JPanel(new BorderLayout(0, 10));
+        top.add(CafeTheme.makeTitle("Order queue"), BorderLayout.NORTH);
+        top.add(makeFindRow(), BorderLayout.SOUTH);
+        add(top, BorderLayout.NORTH);
         add(new JScrollPane(orderList), BorderLayout.CENTER);
-        JPanel topRows = new JPanel(new GridLayout(2, 1));
-        topRows.add(makeButtonRow());
-        topRows.add(makeFindRow());
-        add(topRows, BorderLayout.NORTH);
-        add(messageLabel, BorderLayout.SOUTH);
+        JPanel bottom = new JPanel(new BorderLayout(0, 10));
+        bottom.add(makeButtonRow(), BorderLayout.NORTH);
+        bottom.add(messageLabel, BorderLayout.SOUTH);
+        add(bottom, BorderLayout.SOUTH);
 
         // BEYOND CSC110: a Swing Timer runs the code in { } every 1000 ms (once a second).
         Timer brewTimer = new Timer(1000, event -> {
@@ -63,22 +66,55 @@ public class QueuePanel extends JPanel {
         refresh();
     }
 
+    // BEYOND CSC110: a MouseAdapter is a ready-made mouse listener; we only fill in what a click does.
+    // getClickCount() is 2 for a double-click, so a single click still just picks the order.
+    private void listenForDoubleClicks() {
+        orderList.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                if (event.getClickCount() == 2) {
+                    togglePauseSelected();
+                }
+            }
+        });
+    }
+
+    // A study break: pauses the picked brewing order, or resumes it if it was paused.
+    private void togglePauseSelected() {
+        Order order = orderList.getSelectedValue();
+        if (order == null) {
+            return;
+        }
+        String problem = cafe.togglePause(order);
+        if (!problem.equals("")) {
+            messageLabel.setText(problem);
+        } else if (order.isPaused()) {
+            messageLabel.setText("Order #" + order.getNumber() + " is paused. Enjoy your break! Double-click to resume.");
+        } else {
+            messageLabel.setText("Order #" + order.getNumber() + " is brewing again. Back to focus!");
+        }
+        refresh();
+    }
+
+    // The action row under the list: buttons on the left, the demo-mode checkbox on the right.
     private JPanel makeButtonRow() {
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton brewButton = new JButton("Start brewing");
+        JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        RoundedButton brewButton = new RoundedButton("Start brewing");
         // BEYOND CSC110: this lambda is the code that runs when the button is clicked.
         brewButton.addActionListener(event -> startBrewingSelected());
-        JButton receiptButton = new JButton("View receipt");
+        RoundedButton receiptButton = new RoundedButton("View receipt");
         receiptButton.addActionListener(event -> showReceiptForSelected());
-        row.add(brewButton);
-        row.add(receiptButton);
-        row.add(demoModeBox);
+        buttons.add(brewButton);
+        buttons.add(receiptButton);
+        JPanel row = new JPanel(new BorderLayout());
+        row.add(buttons, BorderLayout.WEST);
+        row.add(demoModeBox, BorderLayout.EAST);
         return row;
     }
 
+    // The search row above the list: status filter on the left, find-by-number on the right.
     private JPanel makeFindRow() {
-        JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton findButton = new JButton("Find");
+        RoundedButton findButton = new RoundedButton("Find");
         // BEYOND CSC110: lambdas again. Changing the filter clears the search; Find (or Enter) searches.
         statusFilter.addActionListener(event -> {
             findField.setText("");
@@ -86,11 +122,16 @@ public class QueuePanel extends JPanel {
         });
         findButton.addActionListener(event -> findTypedOrder());
         findField.addActionListener(event -> findTypedOrder());
-        row.add(new JLabel("Show:"));
-        row.add(statusFilter);
-        row.add(new JLabel("   Find order #"));
-        row.add(findField);
-        row.add(findButton);
+        JPanel filterSide = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        filterSide.add(new JLabel("Show:"));
+        filterSide.add(statusFilter);
+        JPanel findSide = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
+        findSide.add(new JLabel("Find #"));
+        findSide.add(findField);
+        findSide.add(findButton);
+        JPanel row = new JPanel(new BorderLayout());
+        row.add(filterSide, BorderLayout.WEST);
+        row.add(findSide, BorderLayout.EAST);
         return row;
     }
 

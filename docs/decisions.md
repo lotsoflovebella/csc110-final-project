@@ -43,3 +43,18 @@ Whole-number stars mean there are no `double` rounding problems.
 **Decided:** "View receipt" works only once an order is **ready** (its brew timer finished). For submitted or preparing orders, the Queue tab shows a message instead. The receipt is built by the model (`Order.getReceiptText`) so it can be tested; `ReceiptDialog` only displays it. It also shows the focus time.
 **Why:** A receipt is for a finished study session. Building the text in the model keeps Swing out of the rules.
 **Other options:** allow a receipt as soon as the order is submitted (prices are already locked then).
+
+## D6: A cozy pink café look in one theme class (Dec 8)
+**Decided:** All colors and fonts live in `CafeTheme` (strawberry cream, dusty rose, warm vanilla, sage green, honey gold, latte, mocha, warm cream; Georgia font). `Main` calls `CafeTheme.install()` once, so every tab and pop-up gets the same style. The app uses Swing's cross-platform look so the colors show on Mac too. Dusty rose `#E0BBBF` is the highlight for a picked item in every list. Buttons are `RoundedButton`s (rounded dusty-rose shape with a thin gold edge), because Swing has no setting for rounded corners. On the Queue tab, search tools sit above the list and action buttons below it, to look less cluttered. `CafeTheme` also replaces Swing's six blue theme colors (field edges, the line under the tabs, scrollbars) with latte and pink.
+**Why:** The app should feel like a cozy café. One class means new tabs (Order, Menu) are styled with no extra work, and it's easy to explain.
+**Other options:** shadows and drawn illustrations (skipped: they need custom drawing code and the final is due Dec 9); styling each part by hand in every panel.
+
+## D7: Keep add-ons, but keep them in the background (Dec 8)
+**Decided:** Add-ons stay in the app, but the size (= study time) is the main idea. On the Order tab, add-ons will be a single row of optional checkboxes that most orders skip.
+**Why:** I felt add-ons overcomplicated the study concept, but the requirements ask for "paid add-ons" and "reject invalid combinations" (no Extra Shot on the caffeine-free cocoa), so removing them would lose points. Keeping them quiet keeps the focus on size.
+**Other options:** remove add-ons (loses two requirements, means rewriting passing code a day before the deadline); rename them as study treats.
+
+## D8: Double-click a brewing order to pause or resume it (Dec 8)
+**Decided:** Double-clicking a **preparing** order in the Queue pauses its timer (shown as "preparing, …, paused"); double-clicking again resumes it. Pausing is not a new status, just a `paused` field in `Order`, and only a preparing order can pause. A paused order reopens as submitted, like any preparing order. The message line tells the user about the double-click.
+**Why:** It fits the study idea (a study break) without breaking the "no going backwards" status rule, and receipts, stats, and save/load don't change.
+**Other options:** cancel brewing and send the order back to submitted (breaks the no-going-backwards rule); a Pause button (more clutter on the Queue tab).

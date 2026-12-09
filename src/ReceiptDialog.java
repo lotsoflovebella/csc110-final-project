@@ -2,7 +2,6 @@ import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.Insets;
 
-import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -23,7 +22,7 @@ public class ReceiptDialog extends JDialog {
         receiptArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 14));
         receiptArea.setMargin(new Insets(10, 10, 10, 10));
 
-        JButton closeButton = new JButton("Close");
+        RoundedButton closeButton = new RoundedButton("Close");
         // BEYOND CSC110: this lambda runs when Close is clicked; dispose() closes the window.
         closeButton.addActionListener(event -> dispose());
         JPanel buttonRow = new JPanel();
