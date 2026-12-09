@@ -214,16 +214,16 @@ Constant: `public static final String EXTRA_SHOT = "Extra Shot";`
 
 | Method | Purpose |
 |---|---|
-| `save(Cafe cafe, String folder)` | writes `menu.txt` and `orders.txt` // BEYOND CSC110: file writing |
-| `load(String folder)`: Cafe | reads the files; if they're missing, returns a `Cafe` with the starter menu // BEYOND CSC110: file reading, try/catch |
+| `save(Cafe cafe, String folder)`: String | writes `menu.txt` and `orders.txt`; `""` or an error message // BEYOND CSC110: file writing, try/catch |
+| `load(String folder)`: Cafe | reads the files; if `menu.txt` is missing, returns a `Cafe` with the starter menu. Lines are added before `restoreStatus` (a submitted order is locked) // BEYOND CSC110: file reading, try/catch |
 
 **CSC110 concepts shown:** `String.split`, `Integer.parseInt`, loops over lines. Beyond CSC110: file I/O, try/catch.
 
 ### UI classes (Swing, all `// BEYOND CSC110:`)
 | Class | Responsibility |
 |---|---|
-| `Main` | loads the `Cafe` with `CafeFileStore` and opens `CafeWindow` (until F10: starter menu + 3 try-it orders, see D4) |
-| `CafeWindow` (`extends JFrame`) | the window with tabs; saves when closing |
+| `Main` | loads the `Cafe` from `data/` with `CafeFileStore` and opens `CafeWindow` (D9) |
+| `CafeWindow` (`extends JFrame`) | the window with tabs; saves to `data/` when closing (a warning pops up if saving fails) |
 | `MenuPanel` | edit drinks, prices, availability, sizes, add-ons |
 | `OrderPanel` | build the current order: pick drink, size, add-ons, qty; edit/remove lines; submit |
 | `QueuePanel` | order list, filter by status, find by number, Start brewing, demo-mode checkbox, `javax.swing.Timer` calling `cafe.tickAll()` |

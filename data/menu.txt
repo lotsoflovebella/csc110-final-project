@@ -1,0 +1,11 @@
+DRINK|Matcha Latte|5|true|false
+DRINK|Brown Sugar Earl Grey Espresso|6|true|false
+DRINK|Gingerbread Chai Latte|5|true|false
+DRINK|Peppermint Hot Cocoa|4|true|true
+SIZE|Small|25|0
+SIZE|Medium|50|2
+SIZE|Large|90|4
+ADDON|Oat Milk|1
+ADDON|Extra Shot|1
+ADDON|Whipped Cream|1
+ADDON|Cinnamon Dust|1

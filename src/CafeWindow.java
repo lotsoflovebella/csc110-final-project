@@ -1,13 +1,19 @@
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
 // The main app window. It holds one tab per screen; each tab is a panel that talks to the Cafe.
-// More tabs (Menu, Order) are added as those features are built.
+// When the window closes, it saves the Cafe to the data/ folder.
 // BEYOND CSC110: extends JFrame (inheritance) so this class *is* a Swing window.
 public class CafeWindow extends JFrame {
+    private Cafe cafe;
 
     public CafeWindow(Cafe cafe) {
         super("Fablemere Café");
+        this.cafe = cafe;
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Queue", new QueuePanel(cafe));
         StatsPanel statsPanel = new StatsPanel(cafe);
@@ -18,5 +24,19 @@ public class CafeWindow extends JFrame {
         setSize(640, 420);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // BEYOND CSC110: an anonymous class that Swing calls just before the window closes.
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                saveCafe();
+            }
+        });
+    }
+
+    // Saves everything; if it fails, the user is told before the app quits.
+    private void saveCafe() {
+        String problem = CafeFileStore.save(cafe, Main.DATA_FOLDER);
+        if (!problem.equals("")) {
+            JOptionPane.showMessageDialog(this, problem, "Save failed", JOptionPane.WARNING_MESSAGE);
+        }
     }
 }

@@ -58,3 +58,8 @@ Whole-number stars mean there are no `double` rounding problems.
 **Decided:** Double-clicking a **preparing** order in the Queue pauses its timer (shown as "preparing, …, paused"); double-clicking again resumes it. Pausing is not a new status, just a `paused` field in `Order`, and only a preparing order can pause. A paused order reopens as submitted, like any preparing order. The message line tells the user about the double-click.
 **Why:** It fits the study idea (a study break) without breaking the "no going backwards" status rule, and receipts, stats, and save/load don't change.
 **Other options:** cancel brewing and send the order back to submitted (breaks the no-going-backwards rule); a Pause button (more clutter on the Queue tab).
+
+## D9: Save on close, and the sample data is the save file (Dec 8)
+**Decided:** The app loads `data/menu.txt` and `data/orders.txt` when it opens and saves over them when the window closes. The shipped files are the sample data: 3 ready orders (so Stats has numbers) and 3 submitted orders ready to brew. If `menu.txt` is missing, the app starts with the starter menu and no orders. The temporary try-it orders in `Main` (D4) are gone. Orders still being built are saved too.
+**Why:** One pair of files is the simplest thing to explain, and the instructor sees real data the moment they run it. To get the original sample back after testing: `git restore data/`.
+**Other options:** a separate `data/sample/` copy (two places to keep in sync); a Save button (easy to forget, and the requirement is that it reopens with the data).

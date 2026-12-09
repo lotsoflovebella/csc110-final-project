@@ -164,6 +164,14 @@ public class Cafe {
         return order;
     }
 
+    // Used by the loader. Keeps nextOrderNumber above every loaded number so no number repeats.
+    public void addLoadedOrder(Order order) {
+        orders.add(order);
+        if (order.getNumber() >= nextOrderNumber) {
+            nextOrderNumber = order.getNumber() + 1;
+        }
+    }
+
     // Checks every rule, works out the frozen unit price, then adds the line to the order.
     public String addLine(Order order, String drinkName, String sizeName,
                           ArrayList<String> addOnNames, int quantity) {

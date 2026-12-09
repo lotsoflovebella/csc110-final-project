@@ -47,10 +47,10 @@
 - [x] F7 Find + filter (`Cafe.findOrder`, `Cafe.getOrdersWithStatus` + tests; Show/Find row on the Queue tab)
 - [x] F8 Receipt (`Order.checkReceipt`, `Order.getReceiptText` + tests; View receipt button on the Queue tab opens `ReceiptDialog`; ready orders only, see D5)
 - [x] F9 Sales summary (`Cafe.getFinishedCount`, `Cafe.getFinishedStars` + tests; Stats tab `StatsPanel`, refreshes when a tab is picked)
-- [ ] F10 Save/load + sample data
+- [x] F10 Save/load + sample data
 ### Should (makes it good)
 - [x] Demo mode
-- [ ] Sample data file in `data/` so the instructor can test right away
+- [x] Sample data file in `data/` so the instructor can test right away
 ### Could (stretch, only if Must is done)
 - [x] Pause/resume a brewing order by double-clicking it in the Queue (a study break, see D8)
 - [ ] Best-seller drink in the summary

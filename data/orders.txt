@@ -1,0 +1,13 @@
+ORDER|1|ready
+LINE|1|Matcha Latte|Medium|Oat Milk|2|8|50
+ORDER|2|ready
+LINE|2|Peppermint Hot Cocoa|Small|Whipped Cream,Cinnamon Dust|1|6|25
+ORDER|3|ready
+LINE|3|Brown Sugar Earl Grey Espresso|Large|Extra Shot|1|11|90
+ORDER|4|submitted
+LINE|4|Gingerbread Chai Latte|Small|Cinnamon Dust,Whipped Cream|1|7|25
+LINE|4|Peppermint Hot Cocoa|Small|none|1|4|25
+ORDER|5|submitted
+LINE|5|Matcha Latte|Small|none|1|5|25
+ORDER|6|submitted
+LINE|6|Brown Sugar Earl Grey Espresso|Medium|Oat Milk|1|9|50
